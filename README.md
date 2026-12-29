@@ -6,7 +6,9 @@ Compare worker activity, inspect individual devices and review startup preferenc
 
 [Project website](https://oktay-du.github.io/Mining-Fleet-Suite/) · [Releases](https://github.com/oktay-du/Mining-Fleet-Suite/releases) · [Security policy](SECURITY.md)
 
-**Interface preview.** This repository currently contains the product guide and gallery. The application source and verified Windows installer are pending release checks.
+[**Download for Windows x64 · v0.1.5**](https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5/MiningFleet-0.1.5-x64.exe) · [SHA-256 checksums](https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5/SHA256SUMS.txt)
+
+**Windows 0.1.5.** Review worker status, configuration and runtime readiness. Miner programs are separate downloads. Check the software licenses, hardware limits and payout settings before starting a worker. No live mining was used for the Windows installation check. The installer is unsigned. Verify its SHA-256 before running it. The public source snapshot and the packaged Windows build are versioned separately.
 
 ## Explore the fleet
 
@@ -24,7 +26,7 @@ Interface preview from version 0.1.2 with simulated workers and illustrative rea
 
 ## Downloads and privacy
 
-Use the Releases tab of this repository for future downloads and their SHA-256 checksums. Keep profiles, credentials, personal files and diagnostic logs private. Use synthetic examples in issue reports.
+Run the EXE for a new installation or an update. Back up profiles first. If setup cannot verify an old installation, use a separate empty folder. Keep profiles, credentials, personal files and diagnostic logs private. Use synthetic examples in issue reports.
 
 ## License
 
