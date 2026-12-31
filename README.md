@@ -1,8 +1,8 @@
 # Mining Fleet Suite
 
-[![Mining Fleet Suite · See which worker needs attention.](docs/images/fleet-cover.png)](https://oktay-du.github.io/Mining-Fleet-Suite/)
+[![Mining Fleet Suite · Run your mining fleet from one PC](docs/images/fleet-cover.png)](https://oktay-du.github.io/Mining-Fleet-Suite/)
 
-Compare worker activity, inspect individual devices and review startup preferences across computers you manage.
+**Run your mining fleet from one PC.** Manage Windows and Linux workers together. Set separate pools for CPUs and GPUs, compare hashrates and check accepted shares by worker.
 
 [Project website](https://oktay-du.github.io/Mining-Fleet-Suite/) · [Releases](https://github.com/oktay-du/Mining-Fleet-Suite/releases) · [Security policy](SECURITY.md)
 
