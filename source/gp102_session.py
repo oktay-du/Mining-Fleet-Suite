@@ -57,13 +57,32 @@ def launch_args(rows):
     return args
 
 
-def parameters(rows, version):
+def gp106_limit(bus, version, root):
+    # Downstream #5078. Restrict the measured workaround to the exact board.
+    if version != "580.196.07":
+        return 6016
+    device = root / bus
+    require(
+        (device / "vendor").read_text().strip() == "0x10de"
+        and (device / "device").read_text().strip() == "0x1c03",
+        "GPU changed before GP106 setup",
+    )
+    subsystem = tuple(
+        (device / field).read_text().strip()
+        for field in ("subsystem_vendor", "subsystem_device")
+    )
+    return 6000 if subsystem == ("0x19da", "0x1438") else 6016
+
+
+def parameters(rows, version, root=PCI):
     if list(rows.values()) == ["0x1c03"]:
         require(version in ("580.178.04", "580.196.07"), "Check GP106 fallback")
+        bus = next(iter(rows))
+        limit = gp106_limit(bus, version, root)
         return [
             f"driver_version={version}",
             *PARAMS[1:4],
-            f"vram_limit_mb_map={next(iter(rows))}=6016",
+            f"vram_limit_mb_map={bus}={limit}",
         ]
     require(version == "580.178.04", "Check GP102 fallback")
     return PARAMS

@@ -170,8 +170,28 @@ class OptimizerTest(unittest.TestCase):
             self.assertFalse(list(Path(d).rglob("*.exe")))
 
     def test_gp106(self):
-        args = gp102_session.parameters({"0000:05:00.0": "0x1c03"}, "580.196.07")
-        self.assertIn("vram_limit_mb_map=0000:05:00.0=6016", args)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bus = "test-slot"
+            card = root / bus
+            card.mkdir()
+            rows = {bus: "0x1c03"}
+            for field, value in {
+                "vendor": "0x10de", "device": "0x1c03",
+                "subsystem_vendor": "0x19da", "subsystem_device": "0x1438",
+            }.items():
+                (card / field).write_text(value)
+            args = gp102_session.parameters(rows, "580.196.07", root)
+            self.assertIn(f"vram_limit_mb_map={bus}=6000", args)
+            self.assertIn(f"vram_limit_mb_map={bus}=6016",
+                          gp102_session.parameters(rows, "580.178.04", root))
+            (card / "subsystem_vendor").write_text("0x1043")
+            (card / "subsystem_device").write_text("0x854a")
+            args = gp102_session.parameters(rows, "580.196.07", root)
+            (card / "device").write_text("0x2182")
+            with self.assertRaises(RuntimeError):
+                gp102_session.parameters(rows, "580.196.07", root)
+        self.assertIn("vram_limit_mb_map=test-slot=6016", args)
         self.assertFalse(any("boost" in x for x in args))
         self.assertNotIn(
             "vram_limit", str(gp102_session.parameters({"a": "0x1b06"}, "580.178.04"))
