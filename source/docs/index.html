@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mining Fleet Suite · Desktop preview</title>
+<style>
+*{box-sizing:border-box}
+body{background:#070e0c;color:#edf9f5;font:17px/1.5 system-ui,sans-serif;margin:0}
+main,header,footer{width:min(1180px,92vw);margin:auto}
+header,footer,nav,.title{display:flex;align-items:center;flex-wrap:wrap;gap:1.35rem}
+header,footer{padding:22px 0;justify-content:space-between;border-bottom:1px solid #23392f}
+.logo{display:flex;align-items:center;gap:12px;font-weight:680;letter-spacing:-.4px}
+.logo i{display:inline-block;height:18px;width:5px;transform:skew(-20deg);background:#69e6c5;box-shadow:8px 0 #38aa8d,16px 0 #216151;margin-right:16px}
+a{color:#93eed2;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{color:white}
+nav a{text-decoration:none;color:#c3d8cf;font-size:15px}
+.hero{padding:60px 0 28px;display:grid;grid-template-columns:1fr 28%;gap:30px;align-items:end}
+small,.idx{font:13px/1.6 ui-monospace,Consolas,monospace;letter-spacing:1.5px;color:#69e6c5}
+h1{font:650 clamp(38px,5.6vw,78px)/1.04 system-ui;letter-spacing:-.057em;margin:16px 0}
+p,figcaption{color:#b0c9c0;max-width:65ch;margin:12px 0}
+figcaption{font-size:14px;max-width:100%}
+aside{padding-left:22px;border-left:2px solid #69e6c5;font-size:15px}
+aside p{margin:3px 0}
+figure{margin:0}img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #325648;background:#091310}
+h2{font-weight:590;font-size:clamp(24px,3vw,37px);letter-spacing:-.045em;margin:0}
+section{margin:48px 0;border-top:1px solid #23392f;padding-top:32px}
+section figure{margin-top:24px}
+details{margin:12px 0;background:#0b1a15;border-radius:10px}
+summary{padding:18px;color:#93eed2;cursor:pointer}
+summary:hover{background:#143427;border-radius:10px}
+code{font:15px Consolas,monospace;color:#e2f3ec;overflow-wrap:anywhere}
+footer{border-top:1px solid #23392f;font-size:14px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:32px}nav{gap:15px}section{margin:32px 0}}
+</style>
+<header><div class="logo"><i></i>Mining Fleet Suite</div><nav><a href="#devices">Devices</a><a href="#tour">Desktop tour</a><a href="#start">Setup</a></nav></header>
+<main>
+<div class="hero"><div><small>DESKTOP PREVIEW &nbsp; / &nbsp; 0.1.2</small>
+<h1>Your mining fleet<br>in one window.</h1>
+<p>Check CPU and GPU rates, compare shares and manage profiles across computers you administer. Connect to selected machines through SSH.</p></div>
+<aside><small>WINDOWS + LINUX</small><p>English · Deutsch · Türkçe · <span dir="rtl" lang="ar">العربية</span></p><p>Local settings and optional AI integration</p></aside></div>
+<figure><a href="overview.png"><img src="overview.png" alt="Mining Fleet overview with four example computers, CPU and GPU rates, share counts and startup controls" width="1410" height="835"></a><figcaption>Desktop capture with simulated workers. All rates and shares are examples.</figcaption></figure>
+<section id="devices"><div class="title"><span class="idx">01</span><h2>Decide what starts on each PC</h2></div>
+<p>Set the desktop app and mining to start independently. Inspect the active driver for each card. A manual stop remains in effect across restarts.</p>
+<figure><a href="devices.png"><img src="devices.png" alt="Device settings for a simulated Linux host with two NVIDIA cards and independent startup controls" loading="lazy"></a></figure></section>
+<section id="tour"><div class="title"><span class="idx">02</span><h2>Explore the desktop</h2></div>
+<p>Open a tour to play it. Close it to hide the animation.</p>
+<details><summary>Worker, CPU and GPU profiles</summary><img src="profiles.gif" alt="Animated desktop tour of worker, CPU, GPU and device settings"></details>
+<details><summary>Language settings in four languages</summary><img src="languages.gif" alt="The General page in English, German, Turkish and Arabic"></details></section>
+<section id="start"><div class="title"><span class="idx">03</span><h2>Check the payout before you start</h2></div>
+<p>Use Python 3.11 or later with Tk. Open <code>launch/Dashboard.cmd</code> on Windows or run <code>python3 fleet.py gui</code> on Linux.</p>
+<p>The example unMineable account <strong>REPLACE_ME</strong> is a placeholder. Enter your own account and verify both pool logins to receive rewards. Never enter a wallet seed or private key.</p></section>
+</main><footer><span>Mining Fleet Suite · Local preview</span><a href="#top">Back to top ↑</a></footer>
+</html>
