@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 
 </head><body>
-<nav class="wrap" aria-label="Hauptmenü"><span class="brand">Mining Fleet Suite</span><div class="row"><a href="#tour">Rundgang</a><a href="#start">Installation</a><a href="https://github.com/oktay-du/Mining-Fleet-Suite">GitHub ↗</a></div></nav>
+<nav class="wrap" aria-label="Hauptmenü"><span class="brand">Mining Fleet Suite</span><div class="row"><a href="#features">Funktionen</a><a href="#tour">Rundgang</a><a href="#start">Installation</a><a href="https://github.com/oktay-du/Mining-Fleet-Suite">GitHub ↗</a></div></nav>
 <main class="wrap"><div class="hero"><div>
 <p class="eyebrow">v0.1.5 · Build 5</p><h1>Alle Mining-Rechner im Blick</h1><p class="lead">Vergleiche die Leistung deiner Windows- und Linux-Rechner. Du siehst, welcher Worker erreichbar ist, wie schnell er rechnet und wie viele Ergebnisse der Pool angenommen hat.</p>
 <div class="buttons"><a href="https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5-build.5/MiningFleet-0.1.5-x64.exe">Windows x64 · EXE</a><a href="https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5-build.5/mining-fleet_0.1.5-5_all.deb">Debian · DEB</a></div>
@@ -16,6 +16,41 @@
 <small><a href="https://github.com/oktay-du/Mining-Fleet-Suite/releases/tag/v0.1.5-build.5">Versionshinweise</a> · <a href="https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5-build.5/SHA256SUMS.txt">SHA-256</a></small></div>
 <figure><a href="images/fleet-view-1.png"><img src="images/fleet-view-1.png" alt="Mining Fleet Suite · Worker und Hashraten in voller Größe"></a>
 <figcaption>Mining Fleet Suite für Windows · <a href="images/fleet-walkthrough.gif">Ablauf als GIF ansehen</a></figcaption></figure></div>
+<section class="features" id="features">
+<h2>Was du mit Mining Fleet Suite steuern kannst</h2>
+<details>
+<summary>Einen zweiten PC verbinden und seine Leistung prüfen</summary>
+<p>Registriere einen Windows- oder Linux-Rechner über SSH. Wähle ihn in der Übersicht aus, um die letzte Meldung, die Hashrate und die angenommenen oder abgelehnten Shares zu prüfen. Die Zähler stammen aus dem Miner-Protokoll. Die tatsächliche Auszahlung siehst du beim Pool.</p>
+</details>
+
+<details>
+<summary>Für CPU und GPU eigene Pools festlegen</summary>
+<p>Gib jedem Worker einen eindeutigen Namen und hinterlege die Pooladresse und die Auszahlungsdaten für CPU und GPU getrennt. Du kannst das gespeicherte Profil starten oder mit „Light“ die CPU auf höchstens zwei Threads begrenzen. Die Miner lädst du separat herunter.</p>
+</details>
+
+<details>
+<summary>Bis zum Neustart pausieren oder dauerhaft stoppen</summary>
+<p>Beim Schließen des Fensters laufen die Miner weiter. Wähle „Bis Neustart pausieren“ für eine kurze Unterbrechung oder „Bis zum manuellen Start stoppen“, wenn der Rechner auch nach einem Neustart frei bleiben soll. Prüfe bei älteren Linux-Workern anschließend den Autostart des Dienstes.</p>
+</details>
+
+<details>
+<summary>CPU-Einstellungen vergleichen und das GPU-Profil testen</summary>
+<p>Stoppe das Mining vor dem Test. Der CPU-Test vergleicht verschiedene Threadzahlen offline anhand des Medians der gemessenen Hashraten. Der GPU-Test nutzt nach deiner Bestätigung den eingestellten Pool und verbraucht dabei Strom und Datenvolumen. Takt und Spannung bleiben unverändert.</p>
+</details>
+
+<details>
+<summary>Den Miner-Status im Terminal oder per KI abfragen</summary>
+<p>Öffne PowerShell im Installationsordner. <code>.\MiningFleet.exe --cli commands</code> zeigt die Befehle an. Mit <code>.\MiningFleet.exe --cli call fleet-status</code> liest du den lokalen Status aus. Für einen KI-Client trägst du <code>MiningFleet.exe</code> als Programm und <code>--mcp</code> als Argument ein. Der Client fragt den Status mit <code>fleet_status</code> ab. Über MCP lassen sich weder Miner starten noch Treiber ändern.</p>
+<p>Unter Debian zeigt <code>mining-fleet status</code> die lokale Aktivität. Eingerichtete Miner startest und stoppst du über die Kommandozeile. Der MCP-Server erlaubt nur Lesezugriffe.</p>
+</details>
+
+<details>
+<summary>Die App auf einem anderen Windows-PC im Heimnetz öffnen</summary>
+<p>Mit <a href="https://oktay-du.github.io/SharedSetup/#features">SharedSetup Network</a> kann ein KI-Client sechs Apps zentral verwalten. Aktiviere die optionale Komponente auf beiden Windows-Rechnern und kopple sie mit lokaler Zustimmung. Wähle den Ziel-PC ausdrücklich aus, um die Installation zu prüfen, das Dashboard zu öffnen oder den App-Start bei der Windows-Anmeldung zu ändern.</p>
+<p>Zum Starten und Stoppen eines Miners verwendest du die Worker-Steuerung von Mining Fleet. App-spezifische Aufrufe über <code>apps_call</code> gelten nur auf dem PC, auf dem SharedApps läuft. Dabei gelten die Berechtigungen der App.</p>
+</details>
+
+</section>
 <section id="tour"><h2>So arbeitest du mit Mining Fleet Suite</h2><div class="grid"><article><a href="images/fleet-view-1.png"><img src="images/fleet-view-1.png" alt="Worker und Hashraten vergrößern" loading="lazy"></a><h3>Rechner verbinden</h3><p>Füge einen eigenen Rechner hinzu und prüfe die Verbindung, bevor du eine Aufgabe startest.</p></article><article><a href="images/fleet-view-2.png"><img src="images/fleet-view-2.png" alt="Geräte und Autostart vergrößern" loading="lazy"></a><h3>CPU und GPU trennen</h3><p>Lege die Pools und Startregeln pro Gerät fest. Ein Worker kann so nur die Hardware einsetzen, die du freigibst.</p></article><article><a href="images/fleet-view-3.png"><img src="images/fleet-view-3.png" alt="Einstellungen vergrößern" loading="lazy"></a><h3>Ergebnisse vergleichen</h3><p>Vergleiche die angezeigte Hashrate mit den tatsächlich angenommenen Shares und achte auf die Laufzeit der Messung.</p></article></div></section><section id="start"><h2>Installieren und loslegen</h2>
 <p>Öffne unter Windows die <a href="https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5-build.5/MiningFleet-0.1.5-x64.exe">Setup-EXE</a>. SharedSetup ist enthalten. Prüfe Zielordner und Lizenzen und bestätige die Installation. Wenn du keine Netzwerkverwaltung brauchst, entferne das Häkchen bei „SharedSetup Network“. Die Option richtet einen Autostart für dein Benutzerkonto ein. Öffne anschließend <strong>MiningFleet.exe</strong>.</p><p>Starte mit einem eigenen Testrechner. Kontrolliere Pool, Auszahlungsadresse und Stromverbrauch. Mining-Programme und Pool-Zugänge sind separat einzurichten.</p>
 <p>Für ein Update schließt du die App und öffnest die neue Setup-EXE. Sichere deine Profile vorher. Meldet das Setup lokal geänderte Dateien, prüfe sie vor dem nächsten Versuch.</p><details open><summary>Debian mit CLI und MCP</summary><p>Die CLI kann Worker verwalten. Über MCP lassen sich Daten lesen, aber keine Miner starten oder stoppen. Öffne ein Terminal im Downloadordner. APT installiert das <a href="https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5-build.5/mining-fleet_0.1.5-5_all.deb">DEB-Paket</a> mit seinen Abhängigkeiten. Die zweite Zeile zeigt die Befehle, die dritte startet den MCP-Server über die Standardein- und -ausgabe.</p><pre><code>sudo apt install ./mining-fleet_0.1.5-5_all.deb

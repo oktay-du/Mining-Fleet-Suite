@@ -10,6 +10,40 @@ Compare hashrates and accepted shares by computer. Configure CPU and GPU pools i
 
 [Website](https://oktay-du.github.io/Mining-Fleet-Suite/) · [Release v0.1.5-build.5](https://github.com/oktay-du/Mining-Fleet-Suite/releases/tag/v0.1.5-build.5) · [SHA-256](https://github.com/oktay-du/Mining-Fleet-Suite/releases/download/v0.1.5-build.5/SHA256SUMS.txt) · [Deutsch](https://oktay-du.github.io/Mining-Fleet-Suite/)
 
+## Features · What you can do with Mining Fleet Suite
+
+<details>
+<summary>Connect a second PC and check its status</summary>
+<p>Register a Windows or Linux worker over SSH, then select it to see its last report, current hashrate and accepted or rejected shares. The counters come from miner logs. Check the pool for the actual payout.</p>
+</details>
+
+<details>
+<summary>Choose separate CPU and GPU pools</summary>
+<p>Give each worker a unique name and set the pool and payout login for each device. Start the saved profile or choose Light to use at most two CPU threads. Miner software is a separate download.</p>
+</details>
+
+<details>
+<summary>Pause for one session or stop across reboots</summary>
+<p>Closing the dashboard leaves miners running. Choose Pause until reboot for a temporary break or Stop until resumed to wait for a manual start. On legacy Linux workers, check the boot service separately after stopping.</p>
+</details>
+
+<details>
+<summary>Compare CPU thread counts and test a GPU profile</summary>
+<p>Stop mining before a test. The offline CPU test ranks thread counts by median hashrate. The GPU test runs the selected profile against a real pool after confirmation. It uses electricity and network traffic and leaves clock and voltage settings unchanged.</p>
+</details>
+
+<details>
+<summary>Read the miner status from a terminal or an AI client</summary>
+<p>From the Windows installation folder, run <code>.\MiningFleet.exe --cli commands</code> to list commands or <code>.\MiningFleet.exe --cli call fleet-status</code> for a local status report. For an AI client, set <code>MiningFleet.exe</code> as the program and <code>--mcp</code> as its argument. The client can call <code>fleet_status</code> over standard input and output. MCP cannot start a miner or change drivers.</p>
+<p>On Debian, <code>mining-fleet status</code> shows local activity. The CLI can start and stop a configured miner. The MCP interface is read-only.</p>
+</details>
+
+<details>
+<summary>Manage the app across Windows PCs on your home network</summary>
+<p><a href="https://github.com/oktay-du/SharedSetup#what-sharedsetup-handles">SharedSetup Network</a> gives an AI client a common set of controls for six apps. Enable the optional component on each Windows PC and pair the computers with local permission. Select the target PC explicitly to check the installation, open Mining Fleet Suite or change whether the app opens at sign-in.</p>
+<p>Opening the dashboard and starting a miner are separate actions. Use Mining Fleet’s own worker controls for mining jobs. SharedApps calls such as <code>apps_call</code> use the local app’s permissions and run on the PC hosting the bridge.</p>
+</details>
+
 [![Mining Fleet Suite · Windows](docs/images/fleet-view-1.png)](https://oktay-du.github.io/Mining-Fleet-Suite/#tour)
 
 ## Windows
