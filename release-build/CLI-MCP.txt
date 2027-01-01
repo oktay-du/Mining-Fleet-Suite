@@ -1,0 +1,7 @@
+Mining-Fleet-Suite 0.1.5
+
+PowerShell · from the installation folder
+& ".\MiningFleet.exe" --cli commands
+& ".\MiningFleet.exe" --mcp
+
+https://github.com/oktay-du/Mining-Fleet-Suite
