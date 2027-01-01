@@ -1,0 +1,147 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "OpenSSL",
+      "version": "3.5.10",
+      "purl": "pkg:github/openssl/openssl@938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/openssl/openssl.git@938b2b47eb2a7c2d12fd0f23aa14b560249883ca"
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "backport",
+            "resolves": [
+              {
+                "type": "security",
+                "id": "CVE-2026-120664",
+                "references": [
+                  "https://github.com/openssl/openssl/commit/7b8b76968ed09e0d9b9e4a920f269c4b639953f9"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "backport",
+            "resolves": [
+              {
+                "type": "security",
+                "id": "CVE-2026-95690",
+                "references": [
+                  "https://github.com/openssl/openssl/commit/efa1372d949a1ceb61063aa4cd9fb89caeca1257"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "CPython",
+      "version": "3.14.11",
+      "purl": "pkg:github/python/cpython@28de0e370c679378fe11ef1de8aecc6df1329e99",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/python/cpython.git@28de0e370c679378fe11ef1de8aecc6df1329e99"
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "backport",
+            "resolves": [
+              {
+                "type": "security",
+                "id": "CVE-2026-147483",
+                "references": [
+                  "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "backport",
+            "resolves": [
+              {
+                "type": "security",
+                "id": "CVE-2026-19552",
+                "references": [
+                  "https://github.com/python/cpython/commit/e71fc0b3e4b3c65630396a0dab7ca347ccb6ef62"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "zlib",
+      "version": "1.4",
+      "purl": "pkg:github/madler/zlib@99623ef7097352da7993ba614161fd6a311e046e",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/madler/zlib.git@99623ef7097352da7993ba614161fd6a311e046e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tcl",
+      "version": "9.0.5",
+      "purl": "pkg:github/tcltk/tcl@a7588d4ee47426fd2720fd76f3da38f91114b75f",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tcltk/tcl.git@a7588d4ee47426fd2720fd76f3da38f91114b75f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tk",
+      "version": "9.0.5",
+      "purl": "pkg:github/tcltk/tk@f786c008833e5594ecdb6c7c6645315acadc84e3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tcltk/tk.git@f786c008833e5594ecdb6c7c6645315acadc84e3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyInstaller",
+      "version": "6.22.3",
+      "purl": "pkg:github/pyinstaller/pyinstaller@ecd7993d65c43b254f4e3f718e36d5b4a70a3ed5",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pyinstaller/pyinstaller.git@ecd7993d65c43b254f4e3f718e36d5b4a70a3ed5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zlib-ng",
+      "version": "2.2.5",
+      "purl": "pkg:github/zlib-ng/zlib-ng@425439062b114a0f6cf625022c41d929c7e879f9",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/zlib-ng/zlib-ng.git@425439062b114a0f6cf625022c41d929c7e879f9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -58,10 +58,35 @@
+ 
+ #else /* defined(WINDOWED) */
+ 
++// CPython checks PYTHON_JIT before executing any Python. Remove other startup
++// variables before loading its DLL. Never read modules from PATH, cwd or site.
++static int clean_environment(void) {
++    wchar_t value[2];
++    int off = GetEnvironmentVariableW(L"MINING_FLEET_JIT", value, 2) == 1 && *value == L'0';
++    wchar_t *env = GetEnvironmentStringsW();
++    if (!env) return 0;
++    for (wchar_t *item = env; *item; item += wcslen(item) + 1) {
++        if (!_wcsnicmp(item, L"_PYTHON", 7) || !_wcsnicmp(item, L"PYTHON", 6) || !_wcsnicmp(item, L"__PYVENV_LAUNCHER__=", 20)
++            || !_wcsnicmp(item, L"TCL", 3) || !_wcsnicmp(item, L"TK_", 3)) {
++            wchar_t *eq = wcschr(item, L'=');
++            if (!eq) return 0;
++            wchar_t *name = _wcsdup(item);
++            if (!name) return 0;
++            name[eq - item] = 0;
++            int cleared = SetEnvironmentVariableW(name, NULL);
++            free(name);
++            if (!cleared) return 0;
++        }
++    }
++    FreeEnvironmentStringsW(env);
++    return SetEnvironmentVariableW(L"PYTHON_JIT", off ? L"0" : L"1");
++}
++
+ /* Entry point for Windows when console=True */
+ int
+ wmain(int argc, wchar_t **argv)
+ {
++    if (!clean_environment()) return 110;
+     /* Store arguments in global context structure. */
+     global_pyi_ctx->argc = argc;
+     global_pyi_ctx->argv_w = argv;
+--- a/src/pyi_pyconfig_pep741.c
++++ b/src/pyi_pyconfig_pep741.c
+@@ -343,6 +343,15 @@
+     const struct DYLIB_PYTHON *dylib_python = pyi_ctx->dylib_python;
+     const char *error_message = NULL;
+ 
++    /* Only the sanitized Fleet process environment can select the JIT.
++     * Keep the explicit bundle paths, never parse user arguments or load site. */
++    if (dylib_python->PyInitConfig_SetInt(config, "isolated", 0) < 0 ||
++        dylib_python->PyInitConfig_SetInt(config, "use_environment", 1) < 0 ||
++        dylib_python->PyInitConfig_SetInt(config, "safe_path", 1) < 0 ||
++        dylib_python->PyInitConfig_SetInt(config, "parse_argv", 0) < 0 ||
++        dylib_python->PyInitConfig_SetInt(config, "user_site_directory", 0) < 0) {
++        return -1;
++    }
+     /* Disable site */
+     if (dylib_python->PyInitConfig_SetInt(config, "site_import", 0) < 0) {
+         dylib_python->PyInitConfig_GetError(config, &error_message);
+--- a/src/pyi_utils_win32.c
++++ b/src/pyi_utils_win32.c
+@@ -23,6 +23,8 @@
+ #ifdef _WIN32
+ 
+ #include <windows.h>
++#include <objbase.h>  /* CoCreateGuid */
++#include <wchar.h>
+ #include <io.h> /* _get_osfhandle */
+ #include <process.h> /* _getpid */
+ #include <stdio.h>
+@@ -266,18 +268,27 @@
+         PYI_DEBUG_W(L"LOADER: successfully resolved the specified runtime-tmpdir\n");
+     }
+ 
+-    /* Retrieve temporary directory */
+-    GetTempPathW(PYI_PATH_MAX, tempdir_path);
+-    PYI_DEBUG_W(L"LOADER: attempting to create temporary application directory under %ls\n", tempdir_path);
+-
+-    /* Create _MEI + PID prefix */
+-    swprintf(prefix, 16, L"_MEI%08x", _getpid());
+-
+-    /* Windows does not have a race-free function to create a temporary
+-     * directory. Thus, we rely on _tempnam, and simply try several times
+-     * to avoid stupid race conditions. */
++    /* Keep the complete parent PID. Some CRTs truncate _wtempnam's prefix.
++     * Generate a separate GUID for every attempt. Only CreateDirectoryW
++     * with PyInstaller's original security descriptor may claim the path. */
++    DWORD length = GetTempPathW(PYI_PATH_MAX, tempdir_path);
++    if (!length || length >= PYI_PATH_MAX ||
++        swprintf(prefix, 16, L"_MEI%08x", (unsigned int)_getpid()) != 12) {
++        return -1;
++    }
+     for (i = 0; i < 5; i++) {
+-        wchar_t *application_home_dir_w = _wtempnam(tempdir_path, prefix);
++        GUID id;
++        wchar_t suffix[39];
++        if (CoCreateGuid(&id) != S_OK || StringFromGUID2(&id, suffix, 39) != 39) {
++            return -1;
++        }
++        size_t chars = (size_t)length + 12 + 38 + 1;
++        if (chars > PYI_PATH_MAX) return -1;
++        wchar_t *application_home_dir_w = calloc(chars, sizeof(wchar_t));
++        if (!application_home_dir_w) return -1;
++        wmemcpy(application_home_dir_w, tempdir_path, length);
++        wmemcpy(application_home_dir_w + length, prefix, 12);
++        wmemcpy(application_home_dir_w + length + 12, suffix, 39);
+ 
+         /* Try creating the directory. Use `CreateDirectoryW` with security
+          * descriptor to limit access to current user. The functon returns

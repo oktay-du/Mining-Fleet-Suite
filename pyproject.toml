@@ -1,0 +1,11 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+exclude = ["dist", "build", ".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+mypy_path = "$MYPY_CONFIG_FILE_DIR/security/mypy-stubs"
+explicit_package_bases = true

@@ -1,0 +1,436 @@
+[
+  {
+    "key": "diag",
+    "name": "SSDiag · Check status",
+    "os": "W",
+    "families": [
+      "20",
+      "30",
+      "40"
+    ],
+    "groups": [],
+    "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+    "tip": "Install the diagnostic utility and run the Tensor test manually.",
+    "default": true
+  },
+  {
+    "key": "curve",
+    "name": "Green Curve · Clocks & fans",
+    "os": "WL",
+    "families": [
+      "10",
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "tune"
+    ],
+    "url": "https://github.com/aufkrawall/green-curve",
+    "tip": "Clock, voltage and fan controls depend on driver support. No tuning runs automatically.",
+    "default": true
+  },
+  {
+    "key": "editor",
+    "name": "Vix · Offline editor",
+    "os": "WL",
+    "families": [
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [],
+    "url": "https://github.com/Panchovix/nvidia-vbios-vix-editor",
+    "tip": "Offline ROM editing can leave a GPU unusable. Back up and verify the original first.",
+    "default": false
+  },
+  {
+    "key": "rs",
+    "name": "nvdriver · Prepare Linux module",
+    "os": "L",
+    "families": [
+      "10",
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "driver"
+    ],
+    "url": "https://github.com/nvdriver/nvdriver",
+    "tip": "Builds a Linux module from source. Pascal support requires compatible firmware. Verify CUDA on each board.",
+    "default": false
+  },
+  {
+    "key": "usb",
+    "name": "NV UEFI Unlocker · USB",
+    "os": "WL",
+    "families": [
+      "16",
+      "20",
+      "30",
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+    "tip": "Boot from a prepared USB drive before the OS starts. Tensor performance does not predict Quantus speed.",
+    "default": false
+  },
+  {
+    "key": "tray",
+    "name": "NVUnlock Tray · Windows",
+    "os": "W",
+    "families": [
+      "16",
+      "20",
+      "30",
+      "40"
+    ],
+    "groups": [],
+    "url": "https://github.com/tijo95/nvunlock-tray",
+    "tip": "Check status in the tray. Set up the USB drive and UEFI separately.",
+    "default": false
+  },
+  {
+    "key": "zag",
+    "name": "Zagitta · Linux",
+    "os": "L",
+    "families": [
+      "20",
+      "30",
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/Zagitta/gpu-unlock",
+    "tip": "Experimental Linux module with more evidence for Ampere than for Ada or Turing.",
+    "default": false
+  },
+  {
+    "key": "ada",
+    "name": "JustAResearcher · Ada",
+    "os": "L",
+    "families": [
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/JustAResearcher/gpu-unlock-ada",
+    "tip": "Experimental Ada support was reported for device 28a0. Check the device ID.",
+    "default": false
+  },
+  {
+    "key": "mix",
+    "name": "Miounet · Ampere / Ada",
+    "os": "L",
+    "families": [
+      "30",
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/miounet11/gpuunlock",
+    "tip": "Alternative source tree. Do not combine early GPU modules.",
+    "default": false
+  },
+  {
+    "key": "tur",
+    "name": "Turing Unlock",
+    "os": "L",
+    "families": [
+      "20"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/nlzy/turing-unlock",
+    "tip": "Documented for the RTX 2080 Ti with ID 1e07. Other Turing cards are experimental.",
+    "default": false
+  },
+  {
+    "key": "universal",
+    "name": "MindAllik · Tensor",
+    "os": "WL",
+    "families": [
+      "20",
+      "30",
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/MindAllik/GPU-Tensor-Unlock-Universal",
+    "tip": "Desktop results include simulations. Hardware evidence is limited.",
+    "default": false
+  },
+  {
+    "key": "ginza",
+    "name": "GinzaTech · RTX 3090 FE",
+    "os": "W",
+    "families": [
+      "30"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/GinzaTech/Windows-GPU-UNLOCK",
+    "tip": "Reported on one RTX 3090 FE. Check both board and firmware.",
+    "default": false
+  },
+  {
+    "key": "zihao",
+    "name": "Zihao · Desktop Ada",
+    "os": "W",
+    "families": [
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/Zihao-Wu06/gpu-unlock-for-windows",
+    "tip": "Reports cover desktop RTX 4090 and 4080 cards. Laptop support is unverified.",
+    "default": false
+  },
+  {
+    "key": "aar",
+    "name": "Aarvsn · Filter driver",
+    "os": "W",
+    "families": [
+      "20",
+      "30",
+      "40"
+    ],
+    "groups": [
+      "tensor",
+      "driver"
+    ],
+    "url": "https://github.com/aarvsn/gpu-unlock-windows",
+    "tip": "Experimental filter driver requires test signing and security changes. The app leaves these settings alone.",
+    "default": false
+  },
+  {
+    "key": "koh",
+    "name": "KohakUnlock · Research",
+    "os": "WL",
+    "families": [
+      "20",
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/KohakuBlueleaf/KohakUnlock",
+    "tip": "Manual setup for RTX 2080 Ti on Linux and RTX 4090 on Windows.",
+    "default": false
+  },
+  {
+    "key": "ad103",
+    "name": "AD103 · ROM profile",
+    "os": "W",
+    "families": [
+      "40"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://huggingface.co/TOTORONG/AD103_win_unlocker",
+    "tip": "Use only with the exact matching RTX 4080 board and ROM.",
+    "default": false
+  },
+  {
+    "key": "vixwin",
+    "name": "Vix Loader · Windows",
+    "os": "W",
+    "families": [
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "bios",
+      "tune"
+    ],
+    "url": "https://github.com/Panchovix/nvidia-windows-vbios-vix-loader",
+    "tip": "Loading an altered copy can affect cooling, power consumption and stability.",
+    "default": false
+  },
+  {
+    "key": "vixlinux",
+    "name": "Vix Loader · Linux",
+    "os": "L",
+    "families": [
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "bios",
+      "tune",
+      "driver"
+    ],
+    "url": "https://github.com/Panchovix/nvidia-linux-vbios-vix-loader",
+    "tip": "Requires custom NVIDIA modules on Linux. Incompatible with nvdriver.",
+    "default": false
+  },
+  {
+    "key": "nvoc",
+    "name": "NVOC · Blackwell",
+    "os": "L",
+    "families": [
+      "50"
+    ],
+    "groups": [
+      "tune"
+    ],
+    "url": "https://github.com/martinstark/nvoc",
+    "tip": "Alternative Linux tools for RTX 50 cards. Never copy tuning values across boards.",
+    "default": false
+  },
+  {
+    "key": "enc",
+    "name": "NVENC / NvFBC",
+    "os": "WL",
+    "families": [
+      "10",
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "video"
+    ],
+    "url": "https://github.com/keylase/nvidia-patch",
+    "tip": "Video encoding and screen capture only. No mining speed improvement.",
+    "default": false
+  },
+  {
+    "key": "rebar",
+    "name": "NvStrapsReBar · DXE",
+    "os": "WL",
+    "families": [
+      "16",
+      "20"
+    ],
+    "groups": [
+      "bios"
+    ],
+    "url": "https://github.com/terminatorul/NvStrapsReBar",
+    "tip": "Requires motherboard firmware changes and can prevent booting. Check native support first.",
+    "default": false
+  },
+  {
+    "key": "p2p",
+    "name": "Tinygrad · Multi-GPU",
+    "os": "L",
+    "families": [
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "driver"
+    ],
+    "url": "https://github.com/tinygrad/open-gpu-kernel-modules",
+    "tip": "Check topology, BAR size and fork compatibility before enabling peer transfers.",
+    "default": false
+  },
+  {
+    "key": "vgpu",
+    "name": "vGPU Community · Virtualization",
+    "os": "L",
+    "families": [
+      "10",
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "driver"
+    ],
+    "url": "https://github.com/VGPU-Community-Drivers/vGPU-Unlock-patcher",
+    "tip": "Virtualization requires a supported board, driver and license.",
+    "default": false
+  },
+  {
+    "key": "cmp",
+    "name": "CMP 40HX · Special profile",
+    "os": "WL",
+    "families": [
+      "cmp"
+    ],
+    "groups": [
+      "bios",
+      "tensor"
+    ],
+    "url": "https://github.com/Cyridd/cmpunlocker",
+    "tip": "Only for CMP 40HX with PCI ID 10de:1f0b.",
+    "default": false
+  },
+  {
+    "key": "winrs",
+    "name": "nvdriver Windows · Alpha",
+    "os": "W",
+    "families": [
+      "16",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "groups": [
+      "driver"
+    ],
+    "url": "https://github.com/nvdriver/nvdriver-windows",
+    "tip": "Experimental Windows alpha. CUDA is unverified for production.",
+    "default": false
+  },
+  {
+    "key": "cmp170",
+    "name": "CMP 170HX · Research branches",
+    "os": "WL",
+    "families": [
+      "cmp"
+    ],
+    "groups": [
+      "bios",
+      "tensor"
+    ],
+    "url": "https://github.com/search?q=CMP+170HX&type=repositories",
+    "tip": "Support for CMP 170HX is unverified.",
+    "default": false
+  },
+  {
+    "key": "rtx2060",
+    "name": "RTX 2060 Laptop · Research report",
+    "os": "W",
+    "families": [
+      "20"
+    ],
+    "groups": [
+      "tensor"
+    ],
+    "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues?q=2060",
+    "tip": "Experimental RTX 2060 notebook support. No Windows package is available.",
+    "default": false
+  }
+]

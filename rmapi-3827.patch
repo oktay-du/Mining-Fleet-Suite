@@ -1,0 +1,81 @@
+diff --git a/tools/rmapi_namespace_launcher.py b/tools/rmapi_namespace_launcher.py
+index 034f7d5..ae7f608 100644
+--- a/tools/rmapi_namespace_launcher.py
++++ b/tools/rmapi_namespace_launcher.py
+@@ -54,11 +54,11 @@ import re
+ import shutil
+ import stat
+ import sys
+-import tempfile
+ from typing import Dict, List, Optional, Sequence, Tuple
+ 
+ NVIDIA_MAJOR = 195  # hard-coded in libcuda: mov $0xc3,%edi at 0x4961a4
+ CTL_MINOR = 255
++AUTO_STAGE = "/run/nvdriver-rmapi-stage"
+ DEFAULT_CTL_NODE = "/dev/nvidia-rs-rmapi-ctl"
+ DEFAULT_UVM_NODE = "/dev/nvidia-rs-uvm"
+ DEFAULT_MODESET_NODE = "/dev/nvidia-rs-modeset"
+@@ -396,6 +396,12 @@ def build_plan(config: Config, facts: HostFacts) -> Plan:
+                       "from its value before the call and from the parent process's"))
+     steps.append(_mount("make every mount private so nothing propagates to the host", None, "/",
+                         None, ["rec", "private"]))
++    if workdir == AUTO_STAGE:
++        # The namespace owns the files even across exec, signals and failed setup.
++        # Concurrent launchers share only the empty mountpoint in the host.
++        steps.append(_mount("ephemeral staging in this mount namespace", "tmpfs",
++                            workdir, "tmpfs", ["nosuid", "nodev", "noexec"],
++                            "mode=0700,size=8m"))
+ 
+     # --- /dev -------------------------------------------------------------
+     steps.append(_mkdir(stage_dev))
+@@ -700,7 +706,16 @@ class Executor:
+ 
+ 
+ def run_real(config: Config) -> None:
+-    if os.path.exists(config.workdir):
++    if config.workdir == AUTO_STAGE:
++        try:
++            os.mkdir(AUTO_STAGE, 0o700)
++        except FileExistsError:
++            pass
++        info = os.lstat(AUTO_STAGE)
++        if (not stat.S_ISDIR(info.st_mode) or info.st_uid != 0
++                or stat.S_IMODE(info.st_mode) != 0o700 or os.listdir(AUTO_STAGE)):
++            raise LauncherError("expected an empty root-owned 0700 directory at " + AUTO_STAGE)
++    elif os.path.exists(config.workdir):
+         if os.listdir(config.workdir):
+             raise LauncherError("--workdir %s is not empty" % config.workdir)
+     else:
+@@ -766,10 +781,8 @@ def make_config(args: argparse.Namespace) -> Config:
+         raise LauncherError("--json is only meaningful with --dry-run")
+     if args.workdir is not None:
+         workdir = os.path.realpath(args.workdir)
+-    elif args.dry_run:
+-        workdir = os.path.join(tempfile.gettempdir(), "rmapi-ns-XXXXXXXX")  # not created
+     else:
+-        workdir = os.path.realpath(tempfile.mkdtemp(prefix="rmapi-ns-"))
++        workdir = AUTO_STAGE
+     if any(is_under(workdir, root) for root in HOST_PSEUDO_ROOTS):
+         raise LauncherError("--workdir must not be under /dev, /proc or /sys: " + workdir)
+     return Config(ctl_node=args.ctl_node, gpu_nodes=gpu_nodes, uvm_node=args.uvm_node,
+@@ -798,7 +811,7 @@ def build_parser() -> argparse.ArgumentParser:
+     parser.add_argument("--bdf", action="append", default=[], metavar="N=BDF",
+                         help="PCI address of GPU N, for /proc/driver/nvidia/gpus/<bdf>; repeatable")
+     parser.add_argument("--workdir", help="empty or new directory for the staged files "
+-                                          "(default: a fresh temporary directory)")
++                                          "(default: private tmpfs under /run)")
+     parser.add_argument("--user", metavar="UID:GID",
+                         help="drop to this numeric uid:gid before exec; the Rust nodes must then "
+                              "be openable by it")
+@@ -882,6 +895,11 @@ def self_check() -> None:
+     assert "/proc/driver/nvidia" in targets and "/sys/module" not in targets
+     for target in targets:
+         check_mount_target(str(target), work)
++    assert not any(m["target"] == work for m in mounts(plan))
++    auto = mounts(build_plan(config(workdir=AUTO_STAGE), facts()))
++    assert auto[0]["flags"] == ["rec", "private"]
++    assert auto[1]["target"] == AUTO_STAGE and auto[1]["fstype"] == "tmpfs"
++    assert auto[1]["flags"] == ["nosuid", "nodev", "noexec"]
+     dev_tmpfs = next(m for m in mounts(plan) if m["target"] == work + "/dev")
+     assert "nodev" in dev_tmpfs["flags"] and dev_tmpfs["fstype"] == "tmpfs"
+     kinds = [(s.kind, s.detail.get("flags")) for s in plan.steps]

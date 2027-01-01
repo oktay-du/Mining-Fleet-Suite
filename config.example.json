@@ -1,0 +1,18 @@
+{
+  "worker": "auto",
+  "account": "REPLACE_ME",
+  "cpu": true,
+  "threads": 2,
+  "huge_pages": true,
+  "cpu_pool": "rx.unmineable.com:3333",
+  "cpu_login": "{account}.{worker}",
+  "gpu": "srb",
+  "algorithm": "quantus",
+  "gpu_pool": "quantus.unmineable.com:3333",
+  "gpu_login": "{account}.{worker}",
+  "max_temp": 78,
+  "quantus_kernel": 0,
+  "cpu_mode": "xmr",
+  "opca_address": "",
+  "opca_pool": "opca.ariabrain.com:3367"
+}

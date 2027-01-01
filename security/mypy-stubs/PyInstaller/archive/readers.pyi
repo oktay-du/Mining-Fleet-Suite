@@ -1,0 +1,6 @@
+"""Public subset used by the Windows build verifier, PyInstaller 6.22.3."""
+
+class CArchiveReader:
+    toc: dict[str, tuple[int, int, int, int, str]]
+    def __init__(self, filename: str) -> None: ...
+    def extract(self, name: str) -> bytes: ...
